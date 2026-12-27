@@ -1,0 +1,12 @@
+{
+  "returns": [
+    {
+      "id": "r_1",
+      "submitted_at": null,
+      "state": "draft",
+      "awaiting_payment": false,
+      "counts": { "items": 0, "refunds": 0, "exchanges": 0 }
+    }
+  ],
+  "can_start_another": false
+}

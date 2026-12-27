@@ -1,0 +1,36 @@
+{
+  "return": {
+    "id": "r_1",
+    "revision": "9f2c41d07a3b6e58",
+    "state": "draft",
+    "native": false,
+    "awaiting_payment": false,
+    "order_name": "#1001",
+    "counts": { "items": 0, "refunds": 0, "exchanges": 0 },
+    "actions": [{ "kind": "choose_items" }],
+    "next_action": { "kind": "choose_items" }
+  },
+  "quote": {
+    "status": "ready",
+    "quote": {
+      "currency": "USD",
+      "fingerprint": "0123456789abcdef0123456789abcdef",
+      "items": [
+        {
+          "name": "Tee",
+          "method": { "kind": "refund", "name": "Refund" },
+          "credit": { "cents": 1000, "currency": "USD" },
+          "replacements": []
+        }
+      ],
+      "adjustments": [],
+      "fees": [],
+      "refunds": [{ "destination": "original_payment_method", "amount": { "cents": 1000, "currency": "USD" } }],
+      "balance": { "direction": "refund", "amount": { "cents": 1000, "currency": "USD" } },
+      "payment": { "needed_now": false, "timing": "none" },
+      "shipping": { "method": { "id": "3", "kind": "mail", "title": "Mail it" }, "customer_borne": true }
+    },
+    "payment_needed": false,
+    "next_action": { "kind": "submit_return", "quote_fingerprint": "0123456789abcdef0123456789abcdef" }
+  }
+}

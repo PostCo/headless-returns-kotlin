@@ -1,0 +1,14 @@
+{
+  "session": { "token": "sess_2", "expires_at": "2027-01-01T00:40:00Z" },
+  "return": {
+    "id": "r_1",
+    "revision": "9f2c41d07a3b6e58",
+    "state": "draft",
+    "native": false,
+    "awaiting_payment": false,
+    "order_name": "#1001",
+    "counts": { "items": 0, "refunds": 0, "exchanges": 0 },
+    "actions": [{ "kind": "choose_items" }],
+    "next_action": { "kind": "choose_items" }
+  }
+}

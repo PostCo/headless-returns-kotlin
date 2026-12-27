@@ -1,0 +1,10 @@
+{
+  "configuration": {
+    "available": true,
+    "default_locale": "en",
+    "supported_locales": ["en"],
+    "operations": ["sessions", "returns.show"],
+    "return_policy_link": null,
+    "landing_page_disclaimer": null
+  }
+}

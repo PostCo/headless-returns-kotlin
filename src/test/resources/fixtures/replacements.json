@@ -1,0 +1,30 @@
+{
+  "return": {
+    "id": "r_1",
+    "revision": "9f2c41d07a3b6e58",
+    "state": "draft",
+    "native": false,
+    "awaiting_payment": false,
+    "order_name": "#1001",
+    "counts": { "items": 0, "refunds": 0, "exchanges": 0 },
+    "actions": [{ "kind": "choose_items" }],
+    "next_action": { "kind": "choose_items" }
+  },
+  "replacements": {
+    "status": "ready",
+    "currency": "USD",
+    "method": "same_product",
+    "returning_value": { "cents": 1000, "currency": "USD" },
+    "product": { "title": "Tee" },
+    "variants": [
+      {
+        "id": "777",
+        "title": "M",
+        "options": ["M"],
+        "price": { "cents": 1000, "currency": "USD" },
+        "bonus": { "cents": 0, "currency": "USD" },
+        "balance": { "cents": 0, "currency": "USD" }
+      }
+    ]
+  }
+}

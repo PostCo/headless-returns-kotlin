@@ -1,0 +1,37 @@
+{
+  "return": {
+    "id": "r_1",
+    "revision": "9f2c41d07a3b6e58",
+    "state": "draft",
+    "native": false,
+    "awaiting_payment": false,
+    "order_name": "#1001",
+    "counts": { "items": 0, "refunds": 0, "exchanges": 0 },
+    "actions": [{ "kind": "choose_items" }],
+    "next_action": { "kind": "choose_items" }
+  },
+  "shipping": {
+    "status": "ready",
+    "address_fingerprint": "b4517277775360b96b2455bc778110c9",
+    "from_address": { "address1": "1 Main St", "city": "Austin", "zip": "78701" },
+    "contact_errors": [],
+    "methods": [
+      {
+        "id": "3",
+        "kind": "mail",
+        "title": "Mail it",
+        "description": null,
+        "badge": null,
+        "courier_name": null,
+        "service_type": null,
+        "fee": null,
+        "fee_label": null,
+        "selected": false,
+        "supports_replacement_address": false,
+        "required_contact_fields": ["phone"]
+      }
+    ],
+    "unavailable": [],
+    "next_action": { "kind": "choose_shipping_method" }
+  }
+}
