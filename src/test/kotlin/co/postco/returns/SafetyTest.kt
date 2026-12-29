@@ -9,7 +9,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-private const val SECRET_TEXT = "shopper@example.com"
+private const val SECRET_TEXT = "customer@example.com"
 
 class SafetyTest {
     private suspend fun FakeApi.session(using: PostCoReturns = client): ReturnSession {

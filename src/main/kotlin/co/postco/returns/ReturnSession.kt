@@ -4,7 +4,7 @@ import java.net.URLEncoder
 import kotlinx.serialization.KSerializer
 
 /**
- * One shopper's journey. Writes take the return's current `revision`; use the revision in each answer
+ * One customer's journey. Writes take the return's current `revision`; use the revision in each answer
  * for the next write. No write is ever sent twice. Run one write at a time.
  */
 public class ReturnSession internal constructor(

@@ -120,10 +120,10 @@ public enum class Step {
 public sealed interface NextStep {
     public data class InApp(val step: Step, val action: NextAction) : NextStep
 
-    /** Let the shopper fix the return address, then call [ReturnSession.correctAddress]. */
+    /** Let the customer fix the return address, then call [ReturnSession.correctAddress]. */
     public data object CorrectAddress : NextStep
 
-    /** Ask the shopper, then quote again with [QuoteRequest.useReturnAddress] and no replacement address. */
+    /** Ask the customer, then quote again with [QuoteRequest.useReturnAddress] and no replacement address. */
     public data object UseReturnAddress : NextStep
 
     /** The quote was refused. Change or drop [QuoteRequest.replacementAddress] before quoting again. */

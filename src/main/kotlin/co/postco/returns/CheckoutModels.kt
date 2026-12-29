@@ -247,7 +247,7 @@ internal object SubmissionStatusSerializer : WireEnum<SubmissionStatus>(
     SubmissionStatus.UNKNOWN,
 )
 
-/** On `STALE` with code `quote_changed`, show [quote] and ask the shopper again. */
+/** On `STALE` with code `quote_changed`, show [quote] and ask the customer again. */
 @Serializable
 public data class Submission(
     val status: SubmissionStatus,

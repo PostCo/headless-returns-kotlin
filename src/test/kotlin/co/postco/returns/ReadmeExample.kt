@@ -4,7 +4,7 @@ suspend fun refundFirstItem(
     postco: PostCoReturns,
     order: String,
     contact: String,
-    shopperConfirms: suspend (Quote) -> Boolean,
+    customerConfirms: suspend (Quote) -> Boolean,
 ): NextStep {
     val web = NextStep.HostedReturnCenter(postco.returnCenterUrl)
     val found = postco.lookUpOrder(order, contact)
@@ -17,7 +17,7 @@ suspend fun refundFirstItem(
         return postco.nextStep(session.getReturn(id))
     }
 
-    // Order questions come first. Show `questions.inputs`, then send what the shopper answered.
+    // Order questions come first. Show `questions.inputs`, then send what the customer answered.
     var asked = session.getQuestions(id)
     if (asked.questions.status == "blocked" || asked.questions.inputs.isNotEmpty()) return postco.nextStep(asked)
     if (asked.nextAction.kind == "answer_questions") {
@@ -29,7 +29,7 @@ suspend fun refundFirstItem(
         ?: return postco.nextStep(listed)
     var result = session.selectItem(id, listed.`return`.revision, unit.ref)
 
-    // Show the reasons and let the shopper pick one.
+    // Show the reasons and let the customer pick one.
     val reason = result.item.requirements.reasons.firstOrNull { it.images != "required" } ?: return web
     result = session.chooseReason(id, result.item.id, result.`return`.revision, reason.id)
 
@@ -56,7 +56,7 @@ suspend fun refundFirstItem(
     val quote = quoted.quote.quote
     if (quoted.quote.status != QuoteStatus.READY || quote == null) return postco.nextStep(quoted)
     // Show the amounts, and the replacement address when `confirmations` names it.
-    if (!shopperConfirms(quote)) return postco.nextStep(quoted)
+    if (!customerConfirms(quote)) return postco.nextStep(quoted)
 
     return postco.nextStep(
         session.submit(

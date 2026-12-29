@@ -3,7 +3,7 @@ package co.postco.returns
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 
-/** A question to show the shopper. [field] names the input; `bank_account` can't be taken here. */
+/** A question to show the customer. [field] names the input; `bank_account` can't be taken here. */
 @Serializable
 public data class RequiredInput(
     val field: String,

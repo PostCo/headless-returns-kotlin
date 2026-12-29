@@ -1,6 +1,6 @@
 # PostCoReturns for Kotlin
 
-**Developer preview `0.1.0-preview.1`.** The API can change between previews. Live API access isn't
+**Developer preview `0.1.0-preview.2`.** The API can change between previews. Live API access isn't
 generally available yet. Until you have it, you can run the [offline demo](#try-it-offline).
 
 A Kotlin library for PostCo headless returns in your Android app. It calls PostCo directly with your
@@ -32,7 +32,7 @@ Add `--offline` once everything has been downloaded.
 
 ## Install
 
-Download the [Maven ZIP](https://github.com/PostCo/headless-returns-kotlin/releases/download/0.1.0-preview.1/postco-returns-0.1.0-preview.1-maven.zip)
+Download the [Maven ZIP](https://github.com/PostCo/headless-returns-kotlin/releases/download/0.1.0-preview.2/postco-returns-0.1.0-preview.2-maven.zip)
 and unzip it into a folder called `postco-preview` at the root of your project. Add the folder to
 `dependencyResolutionManagement.repositories` in `settings.gradle.kts` alongside `mavenCentral()`.
 
@@ -64,7 +64,7 @@ dependencyResolutionManagement {
 With either method, add this dependency to your app module.
 
 ```kotlin
-dependencies { implementation("co.postco:postco-returns:0.1.0-preview.1") }
+dependencies { implementation("co.postco:postco-returns:0.1.0-preview.2") }
 ```
 
 It's built with Kotlin 2.2.20, targets Java 8 bytecode and Android 5.0 (API 21) or later, and needs the
@@ -93,7 +93,7 @@ suspend fun refundFirstItem(
     postco: PostCoReturns,
     order: String,
     contact: String,
-    shopperConfirms: suspend (Quote) -> Boolean,
+    customerConfirms: suspend (Quote) -> Boolean,
 ): NextStep {
     val web = NextStep.HostedReturnCenter(postco.returnCenterUrl)
     val found = postco.lookUpOrder(order, contact)
@@ -106,7 +106,7 @@ suspend fun refundFirstItem(
         return postco.nextStep(session.getReturn(id))
     }
 
-    // Order questions come first. Show `questions.inputs`, then send what the shopper answered.
+    // Order questions come first. Show `questions.inputs`, then send what the customer answered.
     var asked = session.getQuestions(id)
     if (asked.questions.status == "blocked" || asked.questions.inputs.isNotEmpty()) return postco.nextStep(asked)
     if (asked.nextAction.kind == "answer_questions") {
@@ -118,7 +118,7 @@ suspend fun refundFirstItem(
         ?: return postco.nextStep(listed)
     var result = session.selectItem(id, listed.`return`.revision, unit.ref)
 
-    // Show the reasons and let the shopper pick one.
+    // Show the reasons and let the customer pick one.
     val reason = result.item.requirements.reasons.firstOrNull { it.images != "required" } ?: return web
     result = session.chooseReason(id, result.item.id, result.`return`.revision, reason.id)
 
@@ -145,7 +145,7 @@ suspend fun refundFirstItem(
     val quote = quoted.quote.quote
     if (quoted.quote.status != QuoteStatus.READY || quote == null) return postco.nextStep(quoted)
     // Show the amounts, and the replacement address when `confirmations` names it.
-    if (!shopperConfirms(quote)) return postco.nextStep(quoted)
+    if (!customerConfirms(quote)) return postco.nextStep(quoted)
 
     return postco.nextStep(
         session.submit(
@@ -190,9 +190,9 @@ action before the return's, and picks the safe choice for anything the app can't
 | `NextStep`                     | What your app does                                                                           |
 | ------------------------------ | -------------------------------------------------------------------------------------------- |
 | `InApp(step, action)`          | Show that step. `action` has its `itemId`, `stage`, `confirmations` and so on.               |
-| `CorrectAddress`               | Let the shopper fix the address, then call `correctAddress`.                                 |
+| `CorrectAddress`               | Let the customer fix the address, then call `correctAddress`.                                 |
 | `ViewStatus`                   | Show the return. If `returnCenterUrl` is set, offer that link too.                           |
-| `UseReturnAddress`             | Ask the shopper, then quote again with `useReturnAddress = true` and no replacement address. |
+| `UseReturnAddress`             | Ask the customer, then quote again with `useReturnAddress = true` and no replacement address. |
 | `ChangeReplacementAddress`     | The quote was refused. Change or drop `replacementAddress` before quoting again.             |
 | `HostedReturnCenter(url)`      | Open the web return center.                                                                  |
 | `ContactStore`                 | Offer your store's contact details.                                                          |
@@ -208,7 +208,7 @@ an option's name as `QuoteRequest.exchangeShipping` to change it.
 A quote whose `payment.action` is `invoice_later` can be submitted in the app: nothing is due now and an
 invoice follows. Once `getReturn` shows `payment_required`, card or invoice, open the web return center.
 
-When an action lists `exchange_address` in `confirmations`, ask the shopper to confirm the address and send
+When an action lists `exchange_address` in `confirmations`, ask the customer to confirm the address and send
 `confirmAddress = true` to `submit`.
 
 To correct an address, `address2` has three meanings: `SecondLine.Keep` leaves it out of the request,

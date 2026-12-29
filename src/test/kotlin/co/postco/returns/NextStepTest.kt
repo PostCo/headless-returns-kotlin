@@ -16,7 +16,7 @@ class NextStepTest {
     fun readmeRefundSubmits() = runBlocking<kotlin.Unit> {
         FakeApi().use { api ->
             api.playRefund()
-            val step = refundFirstItem(api.client, "1001", "shopper@example.com") { true }
+            val step = refundFirstItem(api.client, "1001", "customer@example.com") { true }
             assertEquals(NextStep.ViewStatus(), step)
             assertEquals("/headless/v1/returns/r_1/submit", api.sent.last().path)
             assertEquals(10, api.sent.size)
@@ -29,14 +29,14 @@ class NextStepTest {
             api.playRefundUpToSelection()
             api.reply(200, fixture("selection").replace("\"saved\"", "\"unavailable\"")
                 .replace("\"choose_shipping_method\"", "\"choose_method\""))
-            val step = refundFirstItem(api.client, "1001", "shopper@example.com") { true }
+            val step = refundFirstItem(api.client, "1001", "customer@example.com") { true }
             assertEquals(Step.CHOOSE_METHOD, assertIs<NextStep.InApp>(step).step)
 
             api.answer("lookup", 201)
             api.answer("start", 201)
             api.answer("questions")
             api.reply(200, fixture("items").replace(Regex("\"lines\":\\[.*\\],\"page\""), "\"lines\":[],\"page\""))
-            val empty = refundFirstItem(api.client, "1001", "shopper@example.com") { true }
+            val empty = refundFirstItem(api.client, "1001", "customer@example.com") { true }
             assertEquals(Step.CHOOSE_ITEMS, assertIs<NextStep.InApp>(empty).step)
         }
     }
@@ -45,7 +45,7 @@ class NextStepTest {
     fun replacementsNameTheChoiceStepNotTheUnfinishedItem() = runBlocking<kotlin.Unit> {
         FakeApi().use { api ->
             api.answer("lookup", 201)
-            val session = api.client.lookUpOrder("1001", "shopper@example.com").session
+            val session = api.client.lookUpOrder("1001", "customer@example.com").session
             val ready = fixture("replacements").replace("\"kind\":\"choose_items\"", "\"kind\":\"finish_item\"")
             api.reply(200, ready)
             val listed = session.listReplacements("r", "i")

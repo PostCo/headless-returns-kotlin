@@ -14,7 +14,7 @@ class JourneyTest {
             api.answer("configuration")
             assertEquals(true, api.client.configuration().available)
             api.answer("lookup", 201)
-            val session = api.client.lookUpOrder("1001", "shopper@example.com").session
+            val session = api.client.lookUpOrder("1001", "customer@example.com").session
             api.answer("start", 201)
             val started = session.startReturn(localeCode = "en")
             assertEquals(true, started.created)

@@ -17,7 +17,7 @@ public class PostCoReturnsException internal constructor(
     public val param: String? = null,
     public val reason: String? = null,
     public val nextAction: NextAction? = null,
-    /** The return's revision now, on `stale_revision`. Show the shopper what changed before using it. */
+    /** The return's revision now, on `stale_revision`. Show the customer what changed before using it. */
     public val currentRevision: String? = null,
     public val currentState: ReturnState? = null,
     /** A write got no clear answer. Read the return before doing anything else. */
